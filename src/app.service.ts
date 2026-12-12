@@ -1,5 +1,4 @@
 import { Injectable } from '@nestjs/common';
-import { LargeNumberLike } from 'crypto';
 import { type User } from './user.interface.js';
 
 @Injectable()
@@ -22,7 +21,7 @@ export class AppService {
       id: 2,
       name: 'mahdi',
       age: 42,
-      phone: 985489568487654464845648,
+      phone: 9854895684,
       addres: 'lkglsktpsktrmosktretgik',
     },
   ];
@@ -36,7 +35,26 @@ export class AppService {
     return this.getUsers.find((user) => user.id === id);
   }
   addUser(data: User) {
+    data = {} as User;
     this.getUsers.push(data);
     return data;
+  }
+  updateUser(id: number, data: User) {
+    data = {} as User;
+    const filteredList = this.getUsers.find((item) => item.id === id);
+    if (!filteredList) return 'Error';
+    if (data.name) filteredList.name = data.name;
+
+    this.getUsers = this.getUsers.filter((item) => item.id != id);
+
+    this.getUsers.push(filteredList);
+    return this.getUsers;
+  }
+  DeleteUser(id: number) {
+    const target = this.getUsers.find((item) => item.id === id);
+
+    if (!target) return 'not found';
+    this.getUsers = this.getUsers.filter((item) => item.id != id);
+    return this.getUsers;
   }
 }
