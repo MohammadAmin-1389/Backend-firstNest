@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { type User } from './user.interface.js';
+import { CreateUserDto } from './create-user.dto.js';
 
 @Injectable()
 export class AppService {
@@ -34,13 +35,11 @@ export class AppService {
   getUserById(id: number) {
     return this.getUsers.find((user) => user.id === id);
   }
-  addUser(data: User) {
-    data = {} as User;
+  addUser(data: CreateUserDto) {
     this.getUsers.push(data);
     return data;
   }
   updateUser(id: number, data: User) {
-    data = {} as User;
     const filteredList = this.getUsers.find((item) => item.id === id);
     if (!filteredList) return 'Error';
     if (data.name) filteredList.name = data.name;

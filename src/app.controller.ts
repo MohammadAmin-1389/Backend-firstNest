@@ -6,9 +6,12 @@ import {
   Body,
   Put,
   Delete,
+  ParseIntPipe,
 } from '@nestjs/common';
 import { AppService } from './app.service.js';
 import { type User } from './user.interface.js';
+import { CreateUserDto } from './create-user.dto.js';
+
 
 @Controller()
 export class AppController {
@@ -27,11 +30,11 @@ export class AppController {
     return this.appService.getUserById(Number(id));
   }
   @Post('users')
-  AddUser(@Body() data: User = {} as User) {
+  AddUser(@Body() data: CreateUserDto) {
     return this.appService.addUser(data);
   }
   @Put('/:id')
-  updateUser(@Param('id') id: string, @Body() data: User = {} as User) {
+  updateUser(@Param('id' , ParseIntPipe) id: string, @Body() data: User = {} as User) {
     return this.appService.updateUser(Number(id), data);
   }
 
